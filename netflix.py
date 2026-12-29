@@ -6,6 +6,9 @@ Original file is located at
     https://colab.research.google.com/drive/1nEgL2sf4jDCj2bcjx3LzMeIkCJrqpwkU
 """
 
+import kagglehub
+path = kagglehub.dataset_download("shivamb/netflix-shows")
+
 import pandas as pd
 import os
 
@@ -17,7 +20,7 @@ data_file_path = os.path.join(path, 'netflix_titles.csv')
 df_netflix = pd.read_csv(data_file_path)
 
 
-display(df_netflix.head())
+print(df_netflix.head())
 
 # Install dependencies as needed:
 # pip install kagglehub[pandas-datasets]
@@ -62,14 +65,13 @@ print('Informações do DataFrame df_netflix:')
 df_netflix.info()
 
 print('\nContagem de valores ausentes por coluna:')
-display(df_netflix.isnull().sum())
+print(df_netflix.isnull().sum())
 
 productions_per_year = df_netflix.groupby('release_year').size().reset_index(name='count')
-display(productions_per_year.sort_values(by='release_year', ascending=False).head())
+print(productions_per_year.sort_values(by='release_year', ascending=False).head())
 
 """### Gráfico Interativo: Produções por Ano e Distribuição de Tipo de Conteúdo
-
-
+"""
 
 import plotly.express as px
 import plotly.graph_objects as go
@@ -84,6 +86,20 @@ fig_year.show()
 fig_type = px.bar(content_type_counts, x='Content Type', y='Count', title='Distribuição de Filmes vs. Séries de TV na Netflix', color='Content Type')
 fig_type.show()
 
+
+# Filtrar o DataFrame para apenas filmes
+df_movies = df_netflix[df_netflix['type'] == 'Movie'].copy()
+
+# Remover linhas com valores ausentes na coluna 'duration' antes de processar
+df_movies = df_movies.dropna(subset=['duration'])
+
+# Remover ' min' da coluna 'duration' e converter para numérico
+df_movies['duration_minutes'] = df_movies['duration'].str.replace(' min', '').astype(int)
+
+# Calcular a duração média dos filmes
+average_movie_duration = df_movies['duration_minutes'].mean()
+
+print(f"A duração média dos filmes na Netflix é de: {average_movie_duration:.2f} minutos.")
 
 
 import plotly.graph_objects as go
@@ -154,23 +170,3 @@ fig_duration_hist = px.histogram(df_movies, x='duration_minutes',
 
 fig_duration_hist.update_layout(xaxis_title='Duração (minutos)', yaxis_title='Número de Filmes')
 fig_duration_hist.show()
-
-
-
-# Filtrar o DataFrame para apenas filmes
-df_movies = df_netflix[df_netflix['type'] == 'Movie'].copy()
-
-# Remover linhas com valores ausentes na coluna 'duration' antes de processar
-df_movies = df_movies.dropna(subset=['duration'])
-
-# Remover ' min' da coluna 'duration' e converter para numérico
-df_movies['duration_minutes'] = df_movies['duration'].str.replace(' min', '').astype(int)
-
-# Calcular a duração média dos filmes
-average_movie_duration = df_movies['duration_minutes'].mean()
-
-print(f"A duração média dos filmes na Netflix é de: {average_movie_duration:.2f} minutos.")
-
-
-import kagglehub
-path = kagglehub.dataset_download("shivamb/netflix-shows")
