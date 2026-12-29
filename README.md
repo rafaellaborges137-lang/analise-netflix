@@ -29,7 +29,7 @@ Os gráficos interativos foram reunidos em um dashboard único feito com Plotly.
 |---|---|
 | `netflix.ipynb` | Notebook com a análise completa e os gráficos |
 | `netflix.py` | Mesma análise exportada como script Python |
-| `cópia_de_dados.py` | Exercício extra: análise de uma base de clientes de banco com Pandas e Plotly |
+| `cópia_de_dados.py` | Exercício extra: análise de uma base de clientes de banco com Pandas e Plotly. Precisa do arquivo `ClientesBanco.csv` na mesma pasta (não incluído no repositório) |
 
 ## Como executar
 

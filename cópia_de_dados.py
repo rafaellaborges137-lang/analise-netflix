@@ -9,11 +9,11 @@ Original file is located at
 
 import pandas as pd
 tabela = pd.read_csv("ClientesBanco.csv", encoding= "latin1")
-display(tabela)
+print(tabela)
 
 tabela = tabela.dropna()
-display(tabela.info())
-display(tabela.describe().round(1))
+tabela.info()
+print(tabela.describe().round(1))
 
 import plotly.express as px
 grafico = px.histogram(tabela, x="Contatos 12m", color="Categoria")
