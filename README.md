@@ -1,8 +1,8 @@
-# 🎬 Análise do Catálogo da Netflix
+# Análise do Catálogo da Netflix
 
 Análise exploratória do catálogo de filmes e séries da Netflix, com gráficos estáticos e interativos.
 
-## 📊 O que o projeto analisa
+## O que o projeto analisa
 
 - Proporção entre filmes e séries de TV
 - Número de produções lançadas por ano
@@ -11,11 +11,11 @@ Análise exploratória do catálogo de filmes e séries da Netflix, com gráfico
 
 Os gráficos interativos foram reunidos em um dashboard único feito com Plotly.
 
-## 🗂️ Dataset
+## Dataset
 
 [Netflix Movies and TV Shows](https://www.kaggle.com/datasets/shivamb/netflix-shows), do Kaggle, baixado com a biblioteca `kagglehub`.
 
-## ⚙️ Tecnologias
+## Tecnologias
 
 - Python
 - Pandas
@@ -23,7 +23,7 @@ Os gráficos interativos foram reunidos em um dashboard único feito com Plotly.
 - Plotly
 - Google Colab / Jupyter Notebook
 
-## 📁 Arquivos
+## Arquivos
 
 | Arquivo | Conteúdo |
 |---|---|
@@ -31,7 +31,7 @@ Os gráficos interativos foram reunidos em um dashboard único feito com Plotly.
 | `netflix.py` | Mesma análise exportada como script Python |
 | `cópia_de_dados.py` | Exercício extra: análise de uma base de clientes de banco com Pandas e Plotly |
 
-## 🚀 Como executar
+## Como executar
 
 A forma mais simples é abrir o `netflix.ipynb` no [Google Colab](https://colab.research.google.com/) e executar as células em ordem. Para rodar localmente:
 
